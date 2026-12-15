@@ -48,13 +48,11 @@ function generateHomepageHtml(config) {
     <br>
     <p>Đội ngũ tư vấn của ${escapeHtml(brand)} luôn sẵn sàng hỗ trợ khách hàng lựa chọn giải pháp chiếu sáng phù hợp nhất, từ công trình dân dụng, nhà xưởng đến các dự án chiếu sáng quy mô lớn. Liên hệ ngay hotline <strong>${escapeHtml(config.Hotline)}</strong> hoặc nhắn Zalo để được báo giá sỉ và tư vấn miễn phí.</p>`;
 
-  const categoryShowcase = categories.map(c => {
+  const categoryIcons = ['💡','🏮','🔦','🏭','🏠','✨','🌿'];
+  const categoryShowcase = categories.map((c, idx) => {
     const items = publishedForCats.filter(p => getProductCategorySlugs(p).includes(c['Slug']));
-    const img = c['Ảnh'] || c['Ảnh danh mục'] || parseImageList_((items[0]||{})['Ảnh R2'])[0] || '';
-    return `<a class="category-card" href="/danh-muc/${escapeHtml(c['Slug'])}/">${img?`<img src="${escapeHtml(img)}" alt="${escapeHtml(c['Tên danh mục'])} Thành Đạt LED" width="640" height="400" loading="lazy" decoding="async">`:''}<div><strong>${escapeHtml(c['Tên danh mục'])}</strong><span>${items.length} sản phẩm · Xem danh mục →</span></div></a>`;
+    return `<a class="category-card" href="/danh-muc/${escapeHtml(c['Slug'])}/"><div class="category-icon" aria-hidden="true">${categoryIcons[idx % categoryIcons.length]}</div><div><strong>${escapeHtml(c['Tên danh mục'])}</strong><span>${items.length} sản phẩm · Xem danh mục →</span></div></a>`;
   }).join('');
-  const heroProduct = allProducts.find(p => parseImageList_(p['Ảnh R2']).length) || {};
-  const heroImage = parseImageList_(heroProduct['Ảnh R2'])[0] || '';
   const trustBadges = `<div class="trust-grid">
       <div class="trust-item"><strong>Giá sỉ tận xưởng</strong><span>Báo giá nhanh theo số lượng</span></div>
       <div class="trust-item"><strong>Tư vấn đúng nhu cầu</strong><span>Chọn công suất theo không gian</span></div>
@@ -94,7 +92,7 @@ function generateHomepageHtml(config) {
 ${faqSchema}
 ${renderHeadAssets(config)}
 <style>
-.hero { background:radial-gradient(circle at 85% 20%,rgba(255,184,0,.28),transparent 34%),linear-gradient(135deg,#07172e 0%,#123a6b 100%); color:#fff; padding:64px 20px; } .hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+.hero { background:radial-gradient(circle at 85% 20%,rgba(255,184,0,.28),transparent 34%),linear-gradient(135deg,#07172e 0%,#123a6b 100%); color:#fff; padding:64px 20px; } .hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.hero-panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:34px;backdrop-filter:blur(8px)}.hero-panel strong{display:block;font-size:28px;color:#ffcc00;margin-bottom:10px}.hero-panel span{color:#dbeafe;line-height:1.7}
 .hero h1 { font-size:32px; font-weight:800; margin-bottom:14px; letter-spacing:-0.5px; }
 .hero p { font-size:16px; color:#cbd5e1; max-width:640px; margin:0 0 26px; }
 .hero .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
@@ -127,7 +125,7 @@ ${renderHeader(config)}
     <a class="btn-primary" href="tel:${escapeHtml(config.Hotline)}">Gọi tư vấn: ${escapeHtml(config.Hotline)}</a>
     <a class="btn-secondary" href="https://zalo.me/${escapeHtml(config.Zalo)}" target="_blank" rel="noopener">Nhận báo giá Zalo</a>
   </div></div>
-  ${heroImage?`<div class="hero-media"><img src="${escapeHtml(heroImage)}" alt="${escapeHtml(heroProduct['Tên sản phẩm']||brand)}" width="960" height="720" loading="eager" fetchpriority="high" decoding="async"></div>`:''}
+  <div class="hero-panel"><strong>${publishedForCats.length}+ sản phẩm đang hiển thị</strong><span>Giá sỉ · Tư vấn chọn công suất · Giao hàng toàn quốc</span></div>
 </div></section>
 
 <div class="section-block" style="padding-top:36px; padding-bottom:0;">
