@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview V2 Đèn Sân Vườn LED | Thành Đạt LED</title>
+<meta name="description" content="Bản xem trước giao diện V2: trang chủ, trang sản phẩm và bài viết mẫu của website đèn sân vườn Thành Đạt LED.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#16233a;background:#f6f8fb;line-height:1.65}
+header{position:sticky;top:0;z-index:9;background:#0b1f3a;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-family:Oswald,sans-serif;letter-spacing:.5px;font-size:19px}.logo b{color:#ffb800}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:#ffb800;color:#0b1f3a;border-color:#ffb800}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(135deg,#0b1f3a,#14406f);color:#fff;padding:64px 20px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 14px;line-height:1.25}.hero p{color:#cbd5e1;max-width:700px;margin:0 auto 26px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none;margin:4px;border:0;font:inherit;cursor:pointer}
+.primary{background:#ffb800;color:#0b1f3a}.ghost{background:rgba(255,255,255,.14);color:#fff}
+.section{max-width:1180px;margin:auto;padding:42px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(11,31,58,.05)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:12px}
+.card h3{margin:12px 0 4px;font-size:16px}.sku{color:#64748b;font-size:13px;margin:0}.price{color:#c62828;font-weight:800;margin:10px 0}
+.chip{display:inline-block;background:#eef4ff;color:#14406f;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;margin:2px 2px 2px 0}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:15px 18px}
+.cat h3{margin:0 0 4px}.cat p{color:#64748b;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:36px 20px}.crumb{color:#64748b;font-size:14px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:820px){.pd{grid-template-columns:1fr}}
+.gallery img.main{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:18px}
+.thumbs{display:flex;gap:10px;margin-top:12px}.thumbs img{width:84px;height:64px;object-fit:contain;background:#fff;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;padding:4px}
+.thumbs img.on{border-color:#ffb800}figure{margin:0}figcaption{color:#64748b;font-size:13.5px;text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}td{border:1px solid #e2e8f0;padding:11px 14px}td:first-child{width:38%;font-weight:600;background:#f8fafc}
+details{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+.article{max-width:780px;margin:auto;padding:36px 20px}.article h1{line-height:1.3}.article img{width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.meta{color:#64748b;font-size:14px}.toc{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 20px}
+.alt-note{background:#eef7ee;border:1px solid #bfe3bf;border-radius:12px;padding:12px 16px;font-size:14px}
+footer{background:#0b1f3a;color:#cbd5e1;text-align:center;padding:30px 20px;margin-top:30px}
+.sticky{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:9}
+.sticky a{background:#ffb800;color:#0b1f3a;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+</style></head><body>
+<header><div class="logo">ĐÈN SÂN VƯỜN <b>THÀNH ĐẠT</b> · PREVIEW V2</div>
+<nav><button class="on" onclick="show('home',this)">Trang chủ</button><button onclick="show('product',this)">Trang sản phẩm mẫu</button><button onclick="show('article',this)">Bài viết mẫu</button></nav></header>
+
+<!-- TRANG CHỦ -->
+<div class="view on" id="home">
+<section class="hero"><h1>Đèn Sân Vườn LED – Giá Sỉ Toàn Quốc</h1>
+<p>Đèn âm đất, âm nước, rọi cột, chiếu cây và chiếu sáng cảnh quan. Thông số rõ ràng, tư vấn đúng không gian, giao hàng toàn quốc.</p>
+<a class="btn primary" href="tel:0986474671">Gọi tư vấn: 0986474671</a><a class="btn ghost" href="https://zalo.me/0986474671">Chat Zalo nhận báo giá</a></section>
+<section class="section"><p class="notice"><strong>Bản xem trước V2:</strong> bấm 3 nút trên cùng để xem trang chủ, trang sản phẩm và bài viết mẫu. Chưa đụng website densanvuon.thanhdatled.com đang chạy; sản phẩm lấy mẫu thật từ Densanvuon Database.</p></section>
+<section class="section"><h2>Danh mục sản phẩm</h2><div class="grid" id="cats"></div></section>
+<section class="section"><h2>Sản phẩm nổi bật</h2><div class="grid" id="products"></div></section>
+<section class="section"><h2>Câu hỏi thường gặp</h2>
+<details><summary>Đèn sân vườn có chống nước không?</summary><p>Khả năng chống nước phụ thuộc chuẩn IP của từng mẫu. Hãy đối chiếu thông số trên trang sản phẩm với vị trí lắp đặt thực tế.</p></details>
+<details><summary>Mua số lượng lớn có giá sỉ không?</summary><p>Thành Đạt LED báo giá theo mẫu và số lượng. Liên hệ Zalo 0986474671 để nhận báo giá sỉ.</p></details></section>
+</div>
+
+<!-- TRANG SẢN PHẨM -->
+<div class="view" id="product"><div class="wrap">
+<p class="crumb">Trang chủ / Đèn chiếu cây / <strong>Đèn chiếu cây 2 đáy 12W (TDLCC-SMD12)</strong></p>
+<div class="pd"><div class="gallery">
+<figure><img class="main" id="mainImg" fetchpriority="high" width="800" height="600"
+src="https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-12w/den-chieu-cay-2-day-14.jpg"
+alt="Đèn chiếu cây 2 đáy 12W TDLCC-SMD12 - góc nhìn tổng thể thân đèn">
+<figcaption id="cap">Đèn chiếu cây 2 đáy 12W (TDLCC-SMD12) – góc nhìn tổng thể</figcaption></figure>
+<div class="thumbs" id="thumbs"></div>
+<p class="alt-note">Mỗi ảnh gallery có <strong>alt riêng theo góc chụp</strong> và caption – bấm ảnh nhỏ để xem alt thay đổi theo từng ảnh.</p></div>
+<div><h1 style="line-height:1.3;margin-top:0">Đèn chiếu cây 2 đáy 12W (TDLCC-SMD12)</h1>
+<p><span class="chip">Công suất 12W</span><span class="chip">SKU: TDLCC-SMD12</span><span class="chip">Đèn chiếu cây</span></p>
+<p class="price" style="font-size:22px">Liên hệ báo giá sỉ</p>
+<p>Mẫu đèn chiếu cây thuộc nhóm chiếu sáng cảnh quan của Thành Đạt LED. Khi dữ liệu Sheet có đủ giá, chuẩn IP, chip LED và bảo hành, các thông số này sẽ hiện tại đây và trong bảng thông số bên dưới – hệ thống không tự bịa thông số.</p>
+<a class="btn primary" href="https://zalo.me/0986474671">Nhận báo giá Zalo</a><a class="btn" style="background:#14406f;color:#fff" href="tel:0986474671">Gọi 0986474671</a>
+<h2>Thông số kỹ thuật</h2><table>
+<tr><td>Mã SKU</td><td>TDLCC-SMD12</td></tr><tr><td>Công suất</td><td>12W</td></tr>
+<tr><td>Danh mục</td><td>Đèn chiếu cây / Đèn sân vườn</td></tr>
+<tr><td>Chuẩn IP, chip, bảo hành</td><td>Hiển thị khi Sheet bổ sung dữ liệu xác thực</td></tr></table></div></div>
+<section class="section" style="padding-left:0;padding-right:0"><h2>Sản phẩm liên quan</h2><div class="grid" id="related"></div></section>
+</div></div>
+
+<!-- BÀI VIẾT -->
+<div class="view" id="article"><article class="article">
+<p class="crumb">Trang chủ / Kinh nghiệm chọn đèn / <strong>Cách chọn đèn chiếu cây cho sân vườn</strong></p>
+<h1>Cách chọn đèn chiếu cây cho sân vườn: chọn đúng công suất, đúng vị trí</h1>
+<p class="meta">Thành Đạt LED biên soạn · Cập nhật khi đăng bài thật từ Sheet · Đọc khoảng 4 phút</p>
+<figure><img fetchpriority="high" width="1200" height="675"
+src="https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-18w/den-chieu-cay-2-day-18.jpg"
+alt="Đèn chiếu cây 2 đáy 18W TDLCC-SMD18 dùng chiếu sáng cây xanh trong sân vườn">
+<figcaption>Đèn chiếu cây 2 đáy 18W (TDLCC-SMD18) – ảnh bìa bài viết, alt mô tả đúng sản phẩm và ứng dụng</figcaption></figure>
+<div class="toc"><strong>Mục lục</strong><ol><li>Xác định vị trí và mục đích chiếu sáng</li><li>Chọn công suất theo kích thước cây</li><li>Kiểm tra chuẩn chống nước và nguồn điện</li><li>Câu hỏi thường gặp</li></ol></div>
+<h2>1. Xác định vị trí và mục đích chiếu sáng</h2>
+<p>Trước khi chọn mẫu đèn, hãy xác định cây cần chiếu là cây trang trí nhỏ, cây bóng mát hay hàng cây dọc lối đi. Vị trí đặt đèn quyết định góc chiếu, khoảng cách tới thân cây và cách đi dây điện an toàn ngoài trời.</p>
+<figure><img loading="lazy" decoding="async" width="1200" height="675"
+src="https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-9w/den-chieu-cay-2-day-1.jpg"
+alt="Đèn chiếu cây 2 đáy 9W TDLCC-SMD9 - mẫu công suất nhỏ cho cây trang trí sân vườn">
+<figcaption>Ảnh trong bài đặt ngay dưới mục liên quan, alt riêng từng ảnh – không lặp tiêu đề bài</figcaption></figure>
+<h2>2. Chọn công suất theo kích thước cây</h2>
+<p>Cây nhỏ, tiểu cảnh thường dùng mẫu công suất thấp như 6W–9W; cây trung bình và lớn cần công suất cao hơn như 12W–36W để ánh sáng phủ đều tán lá. Đây là các mức công suất có thật trong dòng đèn chiếu cây 2 đáy của Thành Đạt LED; thông số chi tiết từng mẫu xem tại trang sản phẩm tương ứng.</p>
+<h2>3. Kiểm tra chuẩn chống nước và nguồn điện</h2>
+<p>Đèn lắp ngoài trời cần chuẩn IP phù hợp với vị trí: khu vực chỉ mưa nắng khác với vị trí gần hồ nước, đài phun. Hãy đối chiếu thông số IP và điện áp ghi trên trang sản phẩm trước khi đặt hàng, và nhờ kỹ thuật tư vấn nếu chưa chắc chắn.</p>
+<p><a class="btn primary" href="https://zalo.me/0986474671">Gửi ảnh sân vườn, nhận tư vấn chọn đèn qua Zalo</a></p>
+<h2>Câu hỏi thường gặp</h2>
+<details><summary>Một cây lớn nên dùng một đèn công suất cao hay nhiều đèn nhỏ?</summary><p>Tùy hình dáng tán cây và hiệu ứng mong muốn. Nhiều điểm sáng nhỏ thường cho hiệu ứng mềm và đều hơn; hãy gửi ảnh thực tế để được tư vấn đúng mẫu.</p></details>
+<details><summary>Đặt mua số lượng cho công trình có giá sỉ không?</summary><p>Có. Thành Đạt LED báo giá sỉ theo mẫu và số lượng, liên hệ Zalo 0986474671.</p></details>
+</article></div>
+
+<footer>CÔNG TY TNHH TM &amp; DV THÀNH ĐẠT LED<br>938 đường Quang Trung, P. Yên Nghĩa, TP Hà Nội · Hotline/Zalo: 0986474671</footer>
+<div class="sticky"><a href="https://zalo.me/0986474671">Chat Zalo</a></div>
+<script>
+const P=[
+["Đèn chiếu cây 2 đáy 6W","TDLCC-SMD6","6W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-6w/den-chieu-cay-2-day-4.jpg"],
+["Đèn chiếu cây 2 đáy 9W","TDLCC-SMD9","9W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-9w/den-chieu-cay-2-day-1.jpg"],
+["Đèn chiếu cây 2 đáy 12W","TDLCC-SMD12","12W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-12w/den-chieu-cay-2-day-14.jpg"],
+["Đèn chiếu cây 2 đáy 18W","TDLCC-SMD18","18W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-18w/den-chieu-cay-2-day-18.jpg"],
+["Đèn chiếu cây 2 đáy 24W","TDLCC-SMD24","24W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-24w/den-chieu-cay-2-day-12.jpg"],
+["Đèn chiếu cây 2 đáy 36W","TDLCC-SMD36","36W","https://img.thanhdatshop.com/den-chieu-cay/den-chieu-cay-2-day/den-chieu-cay-2-day-36w/den-chieu-cay-2-day-10.jpg"]];
+const card=p=>`<article class="card"><img src="${p[3]}" alt="${p[0]} ${p[1]} - ảnh sản phẩm đèn chiếu cây sân vườn" width="600" height="450" loading="lazy" decoding="async">
+<h3>${p[0]} (${p[1]})</h3><p class="sku">SKU: ${p[1]}</p><p><span class="chip">${p[2]}</span><span class="chip">Đèn chiếu cây</span></p>
+<p class="price">Liên hệ báo giá sỉ</p><a class="btn primary" href="https://zalo.me/0986474671">Nhận báo giá Zalo</a></article>`;
+document.getElementById('products').innerHTML=P.map(card).join('');
+document.getElementById('related').innerHTML=[P[1],P[3],P[5]].map(card).join('');
+const C=[["Đèn âm đất","Chiếu lối đi, sân vườn"],["Đèn âm nước","Hồ bơi, hồ cá, đài phun"],["Đèn rọi cột","Cột, mặt tiền, kiến trúc"],["Đèn chiếu cây","Cây xanh, tiểu cảnh"],["Đèn nấm – cột đèn","Lối đi, khuôn viên"],["LED thanh ngoài trời","Viền, hàng rào, cảnh quan"]];
+document.getElementById('cats').innerHTML=C.map(c=>`<article class="card cat"><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('');
+const G=[P[2],P[1],P[3]].map((p,i)=>({...p,alt:`${p[0]} ${p[1]} - ${["góc nhìn tổng thể thân đèn","góc nghiêng, thấy rõ đầu đèn","mẫu cùng dòng công suất lớn hơn để so sánh kích thước"][i]}`}));
+const th=document.getElementById('thumbs');
+th.innerHTML=G.map((g,i)=>`<img src="${g[3]}" alt="${g.alt}" class="${i?'':'on'}" onclick="pick(${i},this)">`).join('');
+function pick(i,el){const m=document.getElementById('mainImg');m.src=G[i][3];m.alt=G[i].alt;
+document.getElementById('cap').textContent=G[i].alt;th.querySelectorAll('img').forEach(x=>x.classList.remove('on'));el.classList.add('on');}
+function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===btn));window.scrollTo({top:0,behavior:'smooth'});}
+</script></body></html>
