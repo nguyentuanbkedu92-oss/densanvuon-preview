@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://densanvuon1.thanhdatled.com/sitemap.xml
+Disallow: /
