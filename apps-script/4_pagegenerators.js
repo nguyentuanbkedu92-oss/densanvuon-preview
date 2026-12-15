@@ -394,6 +394,15 @@ function renderProductHTML(product, seo, config, primaryCat, relatedProducts) {
   template.footerHtml = renderFooter(config); template.primaryCategory = primaryCat;
   template.relatedProducts = relatedProducts || [];
   template.specLines = (product['Thông số kỹ thuật'] || '').split('\n').map(s => s.trim()).filter(s => s);
+  if (!template.specLines.length) {
+    template.specLines = [
+      product['SKU'] ? 'Mã sản phẩm: ' + product['SKU'] : '',
+      product['power_w'] ? 'Công suất: ' + product['power_w'] + 'W' : '',
+      product['brand'] ? 'Thương hiệu: ' + product['brand'] : '',
+      product['Danh mục'] ? 'Danh mục: ' + product['Danh mục'] : '',
+      'Thông số chi tiết: Liên hệ Thành Đạt LED để được tư vấn đúng phiên bản và báo giá sỉ'
+    ].filter(Boolean);
+  }
   template.imageList = parseImageList_(product['Ảnh R2']);
   template.imageAlts = (seo.image_alts && seo.image_alts.length) ? seo.image_alts : template.imageList.map(function (_, i) { return buildProductAlt_(product, i); });
   template.specChips = buildSpecChips_(product);
