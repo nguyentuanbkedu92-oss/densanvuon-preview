@@ -212,12 +212,14 @@
   <div class="content-section">
     <h2>Mô tả chi tiết</h2>
     <div><?!= seo.intro ?></div>
+    <? if (imageList.length > 1) { ?><figure class="seo-figure"><img src="<?= imageList[1] ?>" alt="<?= imageAlts[1] || (product['Tên sản phẩm'] + ' - hình ảnh chi tiết trong nội dung') ?>" title="<?= product['Tên sản phẩm'] ?>" width="1200" height="900" loading="lazy" decoding="async"><figcaption><?= product['Tên sản phẩm'] ?> - hình ảnh chi tiết sản phẩm</figcaption></figure><? } ?>
   </div>
 
   <? if (seo.advantages) { ?>
   <div class="content-section">
     <h2>Ưu điểm nổi bật</h2>
     <div><?!= seo.advantages ?></div>
+    <? if (imageList.length > 2) { ?><figure class="seo-figure"><img src="<?= imageList[2] ?>" alt="<?= imageAlts[2] || (product['Tên sản phẩm'] + ' - hình ảnh ứng dụng thực tế') ?>" title="<?= product['Tên sản phẩm'] ?>" width="1200" height="900" loading="lazy" decoding="async"><figcaption><?= product['Tên sản phẩm'] ?> - hình ảnh ứng dụng và lắp đặt</figcaption></figure><? } else if (imageList.length === 1) { ?><figure class="seo-figure"><img src="<?= imageList[0] ?>" alt="<?= imageAlts[0] || product['Tên sản phẩm'] ?>" title="<?= product['Tên sản phẩm'] ?>" width="1200" height="900" loading="lazy" decoding="async"><figcaption><?= product['Tên sản phẩm'] ?></figcaption></figure><? } ?>
   </div>
   <? } ?>
 

@@ -474,8 +474,8 @@ function generateArticleListPage() {
 }
 
 function insertImagesIntoArticleHtml(html, imageList, articleTitle, imageAlts, imageCaptions) {
-  if (!html || !imageList || imageList.length <= 1) return html;
-  const extraImages = imageList.slice(1, 5); 
+  if (!html || !imageList || imageList.length === 0) return html;
+  const extraImages = imageList.length > 1 ? imageList.slice(1, 3) : imageList.slice(0, 1); 
   if (extraImages.length === 0) return html;
 
   const h2Regex = /<h2[^>]*>([\s\S]*?)<\/h2>/g;
@@ -484,9 +484,7 @@ function insertImagesIntoArticleHtml(html, imageList, articleTitle, imageAlts, i
   while ((match = h2Regex.exec(html)) !== null) {
     h2List.push({ index: match.index, text: stripHtmlTags(match[1]) });
   }
-  if (h2List.length <= 1) return html; 
-
-  const usable = h2List.slice(1); 
+  const usable = h2List.length > 1 ? h2List.slice(1) : h2List; 
   const step = Math.max(1, Math.floor(usable.length / extraImages.length));
   let offset = 0;
 
@@ -494,8 +492,9 @@ function insertImagesIntoArticleHtml(html, imageList, articleTitle, imageAlts, i
     const posIdx = Math.min(idx * step, usable.length - 1);
     const target = usable[posIdx];
     const insertAt = target.index + offset;
-    const altText = (imageAlts && imageAlts[idx + 1]) || buildArticleAlt_(articleTitle, target.text, idx + 1);
-    const caption = (imageCaptions && imageCaptions[idx + 1]) || '';
+    const altIndex = imageList.length > 1 ? idx + 1 : 0;
+    const altText = (imageAlts && imageAlts[altIndex]) || (articleTitle + ' - ' + target.text);
+    const caption = (imageCaptions && imageCaptions[altIndex]) || articleTitle;
     const imgTag = renderSeoFigure_(imgUrl, altText, caption, { width: 1200, height: 800 });
     html = html.slice(0, insertAt) + imgTag + html.slice(insertAt);
     offset += imgTag.length;
