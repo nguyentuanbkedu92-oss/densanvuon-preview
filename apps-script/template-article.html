@@ -80,7 +80,7 @@
 </style>
 <?!= headAssets ?>
 <style>
-  .article-hero { background:#fff; border-radius:12px; border:1px solid #e2e8f0; padding:30px; margin-bottom:30px; }
+  .article-page{max-width:980px}.article-hero { background:#fff; border-radius:12px; border:1px solid #e2e8f0; padding:30px; margin-bottom:30px; }
   .article-hero img { width:100%; max-height:420px; object-fit:cover; border-radius:8px; margin-bottom:20px; }
   .article-hero h1 { font-size:26px; font-weight:800; color:#222; margin-bottom:10px; }
   .article-meta { color:#888; font-size:13.5px; margin-bottom:6px; }
@@ -135,7 +135,7 @@
   <?= article.Title ?>
 </div>
 
-<div class="container">
+<div class="container article-page">
   <div class="article-hero">
     <? if (imageList.length > 0) { ?>
       <figure class="seo-figure"><img src="<?= imageList[0] ?>" alt="<?= (seo.image_alts && seo.image_alts[0]) || article.Title ?>" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"><? if (seo.image_captions && seo.image_captions[0]) { ?><figcaption><?= seo.image_captions[0] ?></figcaption><? } ?></figure>
