@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><?= seo.seo_title ?> | <?= config.Ten_thuong_hieu ?></title>
+<meta name="description" content="<?= seo.meta_description ?>">
+<link rel="canonical" href="https://<?= config.Domain ?>/bai-viet/<?= article.Slug ?>/">
+<link rel="icon" href="<?= config.Logo ?>" type="image/x-icon">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="<?= seo.seo_title ?>">
+<meta property="og:description" content="<?= seo.meta_description ?>">
+<? if (imageList.length > 0) { ?>
+<meta property="og:image" content="<?= imageList[0] ?>">
+<meta property="og:image:alt" content="<?= (seo.image_alts && seo.image_alts[0]) || article.Title ?>">
+<? } ?>
+<meta property="og:url" content="https://<?= config.Domain ?>/bai-viet/<?= article.Slug ?>/">
+
+<!-- Schema.org Article -->
+<?
+  var articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": seo.h1 || article.Title || '',
+    "image": imageList,
+    "description": seo.meta_description || '',
+    "author": { "@type": "Organization", "name": config.Ten_thuong_hieu || '' },
+    "publisher": {
+      "@type": "Organization",
+      "name": config.Ten_thuong_hieu || '',
+      "logo": { "@type": "ImageObject", "url": config.Logo || '' }
+    },
+    "mainEntityOfPage": "https://" + config.Domain + "/bai-viet/" + article.Slug + "/"
+  };
+  if (article.date_published) articleSchema.datePublished = String(article.date_published);
+  if (article.date_modified) articleSchema.dateModified = String(article.date_modified);
+
+  var breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://" + config.Domain + "/" },
+      { "@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://" + config.Domain + "/bai-viet/" },
+      { "@type": "ListItem", "position": 3, "name": article.Title || '', "item": "https://" + config.Domain + "/bai-viet/" + article.Slug + "/" }
+    ]
+  };
+
+  var faqSchema = null;
+  if (seo.faq && seo.faq.length > 0) {
+    faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": seo.faq.map(function (item) {
+        return {
+          "@type": "Question",
+          "name": item.question || '',
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": (item.answer || '').replace(/<[^>]*>/g, '')
+          }
+        };
+      })
+    };
+  }
+?>
+
+<!-- Schema.org Article -->
+<script type="application/ld+json"><?!= JSON.stringify(articleSchema) ?></script>
+
+<!-- Schema.org Breadcrumb -->
+<script type="application/ld+json"><?!= JSON.stringify(breadcrumbSchema) ?></script>
+
+<? if (faqSchema) { ?>
+<script type="application/ld+json"><?!= JSON.stringify(faqSchema) ?></script>
+<? } ?>
+
+<style>
+</style>
+<?!= headAssets ?>
+<style>
+  .article-hero { background:#fff; border-radius:12px; border:1px solid #e2e8f0; padding:30px; margin-bottom:30px; }
+  .article-hero img { width:100%; max-height:420px; object-fit:cover; border-radius:8px; margin-bottom:20px; }
+  .article-hero h1 { font-size:26px; font-weight:800; color:#222; margin-bottom:10px; }
+  .article-meta { color:#888; font-size:13.5px; margin-bottom:6px; }
+  .content-section { background:#fff; border-radius:12px; padding:30px; margin-bottom:30px; border:1px solid #e2e8f0; }
+  .content-section h2 { font-size:20px; font-weight:700; color:#222; margin-bottom:16px; border-left:5px solid #d32f2f; padding-left:12px; }
+  .article-body h2 { font-size:19px; font-weight:700; color:#222; margin:22px 0 10px; }
+  .article-body h3 { font-size:16.5px; font-weight:700; color:#222; margin:18px 0 8px; }
+  .article-body p { margin-bottom:12px; color:#333; }
+  .article-body ul { margin:10px 0 14px 22px; }
+  .article-body li { margin-bottom:6px; color:#333; }
+  .article-body img { width:100%; border-radius:8px; margin:15px 0; }
+  .article-actions { display:flex; gap:10px; margin:20px 0 4px; flex-wrap:wrap; }
+  .article-actions a { flex:1; min-width:140px; padding:12px 16px; border-radius:8px; font-weight:700; font-size:14.5px; text-align:center; color:#fff; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .article-actions .btn-zalo { background:#0068ff; }
+  .article-actions .btn-call { background:#d32f2f; }
+  .article-actions .btn-chat { background:#0b1f3a; color:#ffcc00; border:1px solid rgba(255,204,0,0.4); }
+  .featured-products-box { background:#fff; border:2px solid #0b3d91; border-radius:12px; padding:22px; margin-bottom:30px; }
+  .featured-products-box h2 { font-size:18px; font-weight:800; color:#d32f2f; margin-bottom:16px; border:none; padding-left:0; }
+  .featured-products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
+  .featured-product-card { border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; }
+  .featured-product-card a { display:flex; flex-direction:column; padding:14px; color:#222; }
+  .featured-product-card img { width:100%; height:160px; object-fit:contain; margin-bottom:12px; }
+  .featured-product-card .fp-name { font-weight:700; font-size:14.5px; text-align:center; margin-bottom:8px; min-height:40px; }
+  .featured-product-card .fp-price { color:#d32f2f; font-weight:800; font-size:17px; text-align:center; margin-bottom:12px; }
+  .featured-product-card .fp-btn { background:#d32f2f; color:#fff; text-align:center; padding:10px; border-radius:8px; font-weight:700; font-size:13.5px; }
+  .faq-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #f0f0f0; }
+  .faq-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .faq-item strong { display:block; margin-bottom:6px; color:#222; }
+  .related-products { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; margin-top:12px; }
+  .related-products a { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:12px; display:block; color:#222; }
+  .related-products img { width:100%; height:110px; object-fit:contain; margin-bottom:8px; }
+  .related-products .rp-name { font-size:13.5px; font-weight:600; margin-bottom:4px; min-height:36px; }
+  .related-products .rp-price { color:#d32f2f; font-weight:800; font-size:14px; }
+  .category-pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .category-pills a { background:#f4f6f9; border:1px solid #e2e8f0; color:#222; font-weight:600; font-size:14px; padding:9px 16px; border-radius:999px; }
+  .category-pills a:hover { background:#0068ff; color:#fff; border-color:#0068ff; }
+  @media(max-width:768px) {
+    .article-hero { padding:16px; }
+    .article-hero h1 { font-size:21px; }
+    .article-hero img { max-height:220px; }
+    .content-section { padding:18px; }
+  }
+</style>
+</head>
+<body>
+
+<?!= headerHtml ?>
+
+<div class="breadcrumb">
+  <a href="https://<?= config.Domain ?>/">Trang chủ</a> &raquo;
+  <a href="https://<?= config.Domain ?>/bai-viet/">Bài viết</a> &raquo;
+  <?= article.Title ?>
+</div>
+
+<div class="container">
+  <div class="article-hero">
+    <? if (imageList.length > 0) { ?>
+      <figure class="seo-figure"><img src="<?= imageList[0] ?>" alt="<?= (seo.image_alts && seo.image_alts[0]) || article.Title ?>" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"><? if (seo.image_captions && seo.image_captions[0]) { ?><figcaption><?= seo.image_captions[0] ?></figcaption><? } ?></figure>
+    <? } ?>
+    <h1><?= seo.h1 || article.Title ?></h1>
+    <div class="article-meta"><?= seo.short_description || seo.meta_description ?></div>
+    <div class="article-actions">
+      <a href="https://zalo.me/<?= config.Zalo ?>" target="_blank" rel="noopener" class="btn-zalo">💬 Nhắn Zalo</a>
+      <a href="tel:<?= config.Hotline ?>" class="btn-call">📞 Gọi ngay</a>
+      <a href="https://khuyenmai.thanhdatled.com/tdl-chatbot/" target="_blank" rel="noopener" class="btn-chat">🤖 Chat AI</a>
+    </div>
+  </div>
+    <? if (relatedProducts && relatedProducts.length > 0) { ?>
+  <div class="featured-products-box">
+    <h2>🔥 Sản phẩm khuyến dùng</h2>
+    <div class="featured-products-grid">
+      <? for (var r = 0; r < relatedProducts.length; r++) {
+           var rp = relatedProducts[r];
+           var rpImg = parseImageList_(rp['Ảnh R2'])[0] || '';
+      ?>
+        <div class="featured-product-card">
+          <a href="https://<?= config.Domain ?>/san-pham/<?= rp['Slug'] ?>/">
+            <? if (rpImg) { ?><img src="<?= rpImg ?>" alt="<?= rp['image_main_alt'] || buildProductAlt_(rp, 0) ?>" width="600" height="450" loading="lazy" decoding="async"><? } ?>
+            <div class="fp-name"><?= rp['Tên sản phẩm'] ?></div>
+            <div class="fp-price"><?= renderPriceText_(rp) ?></div>
+            <span class="fp-btn">Xem chi tiết &amp; báo giá</span>
+          </a>
+        </div>
+      <? } ?>
+    </div>
+  </div>
+  <? } ?>
+
+  <div class="content-section">
+    <div class="article-body"><?!= seo.content ?></div>
+  </div>
+
+  <? if (cleanYouTubeId) { ?>
+  <div class="content-section">
+    <h2>Video liên quan</h2>
+    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px;">
+      <iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" src="https://www.youtube.com/embed/<?= cleanYouTubeId ?>" loading="lazy" allowfullscreen title="Video <?= article.Title ?>"></iframe>
+    </div>
+  </div>
+  <? } ?>
+
+  <? if (seo.faq && seo.faq.length > 0) { ?>
+  <div class="content-section">
+    <h2>Câu hỏi thường gặp</h2>
+    <? for (var k = 0; k < seo.faq.length; k++) { ?>
+      <div class="faq-item">
+        <strong><?= seo.faq[k].question ?></strong>
+        <div><?!= seo.faq[k].answer ?></div>
+      </div>
+    <? } ?>
+  </div>
+  <? } ?>
+
+
+  <? if (allCategories && allCategories.length > 0) { ?>
+  <div class="content-section">
+    <h2>Danh mục sản phẩm</h2>
+    <div class="category-pills">
+      <? for (var c = 0; c < allCategories.length; c++) { ?>
+        <a href="https://<?= config.Domain ?>/danh-muc/<?= allCategories[c].Slug ?>/"><?= allCategories[c]['Tên danh mục'] ?></a>
+      <? } ?>
+    </div>
+  </div>
+  <? } ?>
+</div>
+
+<?!= footerHtml ?>
+
+</body>
+</html>
