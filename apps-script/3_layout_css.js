@@ -91,11 +91,12 @@ function SHARED_CSS() {
   .spec-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.spec-chips span{padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:650;color:#334155}
   .category-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.category-tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font:inherit}
   @media(max-width:768px){.article-body{font-size:16px;line-height:1.72}}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}.load-more{display:block;margin:28px auto 0;padding:13px 28px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:750;cursor:pointer}.load-more:hover{background:#123a6b}.card-badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.card-badges span{padding:4px 8px;border-radius:999px;background:#fff7d6;color:#7a5200;font-size:11.5px;font-weight:750}.category-card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:block;transition:.18s}.category-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.category-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--surface-2)}.category-card div{padding:16px}.category-card strong{display:block;color:var(--ink);font-size:16px}.category-card span{color:var(--muted);font-size:13px}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.trust-item{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}.trust-item strong{display:block;color:var(--navy);font-size:15px}.trust-item span{color:var(--muted);font-size:13px}@media(max-width:768px){.trust-grid{grid-template-columns:repeat(2,1fr)}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
   @media(prefers-reduced-motion:reduce){.product-card,.article-card{transition:none}.product-card:hover,.article-card:hover{transform:none}}
   `;
 }
 
-function assetVersion_(config) { return encodeURIComponent(String((config && config.Asset_Version) || 'v2-2026-12-15')); }
+function assetVersion_(config) { var v=String((config && config.Asset_Version) || 'v3-2026-12-15'); if(v.indexOf('v3')<0)v+='-v3'; return encodeURIComponent(v); }
 function renderHeadAssets(config) {
   const v = assetVersion_(config);
   return '<link rel="preconnect" href="https://fonts.googleapis.com">' +
@@ -114,13 +115,15 @@ function SITE_JS() {
         thumb.classList.add('active');
       });
     });
-    var search=document.getElementById('categorySearch');
-    if(search){search.addEventListener('input',function(){
-      var q=search.value.toLowerCase().trim();
-      document.querySelectorAll('.product-card').forEach(function(card){
-        card.style.display=!q||card.textContent.toLowerCase().includes(q)?'':'none';
-      });
-    });}
+    document.querySelectorAll('[data-card-grid]').forEach(function(grid){
+      var cards=[].slice.call(grid.children), limit=parseInt(grid.getAttribute('data-card-grid')||'24',10), shown=limit;
+      var button=document.querySelector('[data-load-more="'+grid.id+'"]');
+      function render(){cards.forEach(function(card,i){card.style.display=i<shown?'':'none'}); if(button)button.style.display=shown<cards.length?'block':'none';}
+      if(button)button.addEventListener('click',function(){shown+=limit;render();});
+      render();
+      var searchId=grid.getAttribute('data-search'); var search=searchId&&document.getElementById(searchId);
+      if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase().trim(); if(!q){render();return;} cards.forEach(function(card){card.style.display=card.textContent.toLowerCase().includes(q)?'':'none'}); if(button)button.style.display='none';});
+    });
   })();`;
 }
 
@@ -226,10 +229,12 @@ function renderFooter(config) {
 function renderProductCard(p) {
   const firstImg = parseImageList_(p['Ảnh R2'])[0] || '';
   const cardAlt = String(p['image_main_alt'] || '').trim() || buildProductAlt_(p, 0);
+  const power = p['power_w'] || (String(p['Tên sản phẩm']||'').match(/(\d+(?:[.,]\d+)?)\s*w\b/i)||[])[1];
+  const badges = [power ? power+'W' : '', p['ip_rating'] || '', p['SKU'] || ''].filter(Boolean).map(x=>'<span>'+escapeHtml(x)+'</span>').join('');
   return `
   <a class="product-card" href="/san-pham/${escapeHtml(p['Slug'])}/" style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px; display:flex; flex-direction:column;">
     <img src="${escapeHtml(firstImg)}" alt="${escapeHtml(cardAlt)}" width="600" height="450" loading="lazy" decoding="async" style="width:100%; object-fit:contain; margin-bottom:12px;">
-    <h3 style="font-size:15px; color:#222; margin-bottom:10px; min-height:40px;">${escapeHtml(p['Tên sản phẩm'])}</h3>
+    <div class="card-badges">${badges}</div><h3 style="font-size:15px; color:#222; margin-bottom:10px; min-height:40px;">${escapeHtml(p['Tên sản phẩm'])}</h3>
     <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
       <span style="color:#d32f2f; font-weight:800; font-size:16px;">${escapeHtml(renderPriceText_(p))}</span>
       <span style="color:#0068ff; font-weight:700; font-size:13px;">Chi tiết &rarr;</span>

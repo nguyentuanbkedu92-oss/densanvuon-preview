@@ -48,26 +48,24 @@ function generateHomepageHtml(config) {
     <br>
     <p>Đội ngũ tư vấn của ${escapeHtml(brand)} luôn sẵn sàng hỗ trợ khách hàng lựa chọn giải pháp chiếu sáng phù hợp nhất, từ công trình dân dụng, nhà xưởng đến các dự án chiếu sáng quy mô lớn. Liên hệ ngay hotline <strong>${escapeHtml(config.Hotline)}</strong> hoặc nhắn Zalo để được báo giá sỉ và tư vấn miễn phí.</p>`;
 
-  const categoryIcons = ['💡','🏮','🔦','🏭','🏠','✨'];
-  const categoryShowcase = categories.map((c, idx) => `
-    <a href="/danh-muc/${escapeHtml(c['Slug'])}/" style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:24px 16px; text-align:center; display:block; transition:0.2s;">
-      <div style="font-size:32px; margin-bottom:10px;">${categoryIcons[idx % categoryIcons.length]}</div>
-      <div style="font-weight:700; font-size:15px; color:#222;">${escapeHtml(c['Tên danh mục'])}</div>
-    </a>`).join('');
-
-  const trustBadges = `
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
-      <div style="text-align:center; padding:20px 10px;"><div style="font-size:30px;">🏆</div><div style="font-weight:700; margin-top:8px; font-size:14.5px;">Chính hãng 100%</div></div>
-      <div style="text-align:center; padding:20px 10px;"><div style="font-size:30px;">🛡️</div><div style="font-weight:700; margin-top:8px; font-size:14.5px;">Bảo hành dài hạn</div></div>
-      <div style="text-align:center; padding:20px 10px;"><div style="font-size:30px;">🚚</div><div style="font-weight:700; margin-top:8px; font-size:14.5px;">Giao hàng toàn quốc</div></div>
-      <div style="text-align:center; padding:20px 10px;"><div style="font-size:30px;">📞</div><div style="font-weight:700; margin-top:8px; font-size:14.5px;">Tư vấn 24/7</div></div>
+  const categoryShowcase = categories.map(c => {
+    const items = publishedForCats.filter(p => getProductCategorySlugs(p).includes(c['Slug']));
+    const img = c['Ảnh'] || c['Ảnh danh mục'] || parseImageList_((items[0]||{})['Ảnh R2'])[0] || '';
+    return `<a class="category-card" href="/danh-muc/${escapeHtml(c['Slug'])}/">${img?`<img src="${escapeHtml(img)}" alt="${escapeHtml(c['Tên danh mục'])} Thành Đạt LED" width="640" height="400" loading="lazy" decoding="async">`:''}<div><strong>${escapeHtml(c['Tên danh mục'])}</strong><span>${items.length} sản phẩm · Xem danh mục →</span></div></a>`;
+  }).join('');
+  const heroProduct = allProducts.find(p => parseImageList_(p['Ảnh R2']).length) || {};
+  const heroImage = parseImageList_(heroProduct['Ảnh R2'])[0] || '';
+  const trustBadges = `<div class="trust-grid">
+      <div class="trust-item"><strong>Giá sỉ tận xưởng</strong><span>Báo giá nhanh theo số lượng</span></div>
+      <div class="trust-item"><strong>Tư vấn đúng nhu cầu</strong><span>Chọn công suất theo không gian</span></div>
+      <div class="trust-item"><strong>Bảo hành rõ ràng</strong><span>Hỗ trợ kỹ thuật sau bán hàng</span></div>
+      <div class="trust-item"><strong>Giao hàng toàn quốc</strong><span>Đóng gói cẩn thận, gửi nhanh</span></div>
     </div>`;
-
   const soLuongFaq = parseInt(config.So_faq_trang_chu || '20', 10) || 20;
   const faqs = getHomepageFaqs(soLuongFaq);
   const faqHtml = faqs.map(f => `
     <div class="faq-item">
-      <strong>${escapeHtml(f.question)}</strong>
+      <h3>${escapeHtml(f.question)}</h3>
       <p>${escapeHtml(f.answer)}</p>
     </div>`).join('');
   const faqSchema = faqs.length > 0 ? `
@@ -96,10 +94,10 @@ function generateHomepageHtml(config) {
 ${faqSchema}
 ${renderHeadAssets(config)}
 <style>
-.hero { background:linear-gradient(135deg,#0b1f3a 0%,#123a6b 100%); color:#fff; padding:64px 20px; text-align:center; }
+.hero { background:radial-gradient(circle at 85% 20%,rgba(255,184,0,.28),transparent 34%),linear-gradient(135deg,#07172e 0%,#123a6b 100%); color:#fff; padding:64px 20px; } .hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.32)}
 .hero h1 { font-size:32px; font-weight:800; margin-bottom:14px; letter-spacing:-0.5px; }
-.hero p { font-size:16px; color:#cbd5e1; max-width:640px; margin:0 auto 26px; }
-.hero .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.hero p { font-size:16px; color:#cbd5e1; max-width:640px; margin:0 0 26px; }
+.hero .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
 .hero .hero-actions a { padding:13px 26px; border-radius:8px; font-weight:700; font-size:15px; display:inline-flex; align-items:center; gap:8px; }
 .hero .btn-primary { background:#ffcc00; color:#0b1f3a; }
 .hero .btn-secondary { background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.3); }
@@ -111,7 +109,7 @@ ${renderHeadAssets(config)}
 .intro-seo { background:#fff; border-radius:14px; padding:32px; border:1px solid #e2e8f0; line-height:1.8; color:#444; font-size:15px; }
 .intro-seo h2 { font-size:20px; color:#111; margin-bottom:14px; }
 @media (max-width:768px) {
-  .hero { padding:40px 16px; }
+  .hero { padding:40px 16px; } .hero-inner{grid-template-columns:1fr;gap:26px}
   .hero h1 { font-size:24px; }
   .hero p { font-size:14.5px; }
   .section-block { padding:32px 16px; }
@@ -122,14 +120,15 @@ ${renderHeadAssets(config)}
 <body>
 ${renderHeader(config)}
 
-<section class="hero">
+<section class="hero"><div class="hero-inner"><div>
   <h1>${escapeHtml(heroTitle)}</h1>
   <p>${escapeHtml(desc)}</p>
   <div class="hero-actions">
-    <a class="btn-primary" href="tel:${escapeHtml(config.Hotline)}">📞 Gọi tư vấn: ${escapeHtml(config.Hotline)}</a>
-    <a class="btn-secondary" href="https://zalo.me/${escapeHtml(config.Zalo)}" target="_blank" rel="noopener">💬 Chat Zalo</a>
-  </div>
-</section>
+    <a class="btn-primary" href="tel:${escapeHtml(config.Hotline)}">Gọi tư vấn: ${escapeHtml(config.Hotline)}</a>
+    <a class="btn-secondary" href="https://zalo.me/${escapeHtml(config.Zalo)}" target="_blank" rel="noopener">Nhận báo giá Zalo</a>
+  </div></div>
+  ${heroImage?`<div class="hero-media"><img src="${escapeHtml(heroImage)}" alt="${escapeHtml(heroProduct['Tên sản phẩm']||brand)}" width="960" height="720" loading="eager" fetchpriority="high" decoding="async"></div>`:''}
+</div></section>
 
 <div class="section-block" style="padding-top:36px; padding-bottom:0;">
   ${trustBadges}
@@ -144,7 +143,7 @@ ${renderHeader(config)}
 <section class="section-block alt">
   <h2 class="section-title">Sản phẩm nổi bật</h2>
   <p class="section-sub">Những sản phẩm bán chạy nhất được khách hàng tin dùng</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px;">${allProducts.map(renderProductCard).join('')}</div>
+  <div class="card-grid">${allProducts.map(renderProductCard).join('')}</div>
 </section>
 
 <section class="section-block">
@@ -218,7 +217,7 @@ ${renderHeader(config)}
   <h1 style="margin-bottom:10px; font-size:26px;">${escapeHtml(category['H1'] || category['Tên danh mục'])}</h1>
   <p style="color:#475569;max-width:820px">${escapeHtml(category['Mô tả ngắn'] || desc)}</p>
   <div class="category-tools"><input id="categorySearch" type="search" placeholder="Tìm theo tên, công suất, SKU..." aria-label="Tìm sản phẩm trong danh mục"></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px;">${matched.map(renderProductCard).join('')}</div>
+  <p style="color:#64748b;margin-bottom:14px">${matched.length} sản phẩm</p><div id="categoryGrid" class="card-grid" data-card-grid="24" data-search="categorySearch">${matched.map(renderProductCard).join('')}</div><button class="load-more" data-load-more="categoryGrid" type="button">Xem thêm sản phẩm</button>
   ${category['Mô tả dài'] ? `<section class="intro-seo" style="margin-top:28px"><h2>Hướng dẫn chọn ${escapeHtml(category['Tên danh mục'])}</h2>${textToParagraphs(category['Mô tả dài'])}</section>` : ''}
 </div>
 ${renderFooter(config)}
@@ -393,15 +392,31 @@ function renderProductHTML(product, seo, config, primaryCat, relatedProducts) {
   template.headAssets = renderHeadAssets(config); template.headerHtml = renderHeader(config);
   template.footerHtml = renderFooter(config); template.primaryCategory = primaryCat;
   template.relatedProducts = relatedProducts || [];
-  template.specLines = (product['Thông số kỹ thuật'] || '').split('\n').map(s => s.trim()).filter(s => s);
-  if (!template.specLines.length) {
+  // Nhiều dòng Sheet chỉ ghi lại tên sản phẩm trong ô thông số. Dòng đó
+  // không phải thông số, nên phải loại trước khi quyết định dùng bảng dự phòng.
+  // Chỉ dùng dữ liệu đã có (SKU/công suất/danh mục/thương hiệu), không tự
+  // thêm điện áp, chuẩn IP hay bảo hành khi Sheet chưa có.
+  const normalizeSpec_ = function (s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  };
+  const productNameNorm_ = normalizeSpec_(product['Tên sản phẩm']);
+  const rawSpecLines_ = (product['Thông số kỹ thuật'] || '').split('\n')
+    .map(s => s.trim()).filter(Boolean)
+    .filter(s => normalizeSpec_(s) !== productNameNorm_);
+  const hasSpecPair_ = rawSpecLines_.some(s => /[:：]\s*\S/.test(s));
+  if (hasSpecPair_) {
+    template.specLines = rawSpecLines_;
+  } else {
+    const powerFromName_ = String(product['Tên sản phẩm'] || '').match(/(\d+(?:[.,]\d+)?)\s*w\b/i);
     template.specLines = [
       product['SKU'] ? 'Mã sản phẩm: ' + product['SKU'] : '',
-      product['power_w'] ? 'Công suất: ' + product['power_w'] + 'W' : '',
-      product['brand'] ? 'Thương hiệu: ' + product['brand'] : '',
-      product['Danh mục'] ? 'Danh mục: ' + product['Danh mục'] : '',
+      product['power_w'] ? 'Công suất: ' + product['power_w'] + 'W'
+        : (powerFromName_ ? 'Công suất: ' + powerFromName_[1].replace(',', '.') + 'W' : ''),
+      (product['brand'] || config.Ten_thuong_hieu) ? 'Thương hiệu: ' + (product['brand'] || config.Ten_thuong_hieu) : '',
+      (primaryCat && primaryCat['Tên danh mục']) ? 'Danh mục: ' + primaryCat['Tên danh mục']
+        : (product['Danh mục'] ? 'Danh mục: ' + product['Danh mục'] : ''),
       'Thông số chi tiết: Liên hệ Thành Đạt LED để được tư vấn đúng phiên bản và báo giá sỉ'
-    ].filter(Boolean);
+    ].filter(Boolean).concat(rawSpecLines_);
   }
   template.imageList = parseImageList_(product['Ảnh R2']);
   template.imageAlts = (seo.image_alts && seo.image_alts.length) ? seo.image_alts : template.imageList.map(function (_, i) { return buildProductAlt_(product, i); });

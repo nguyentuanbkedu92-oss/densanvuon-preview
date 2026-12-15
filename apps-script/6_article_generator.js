@@ -455,9 +455,9 @@ ${renderHeadAssets(config)}
 ${renderHeader(config)}
 <div class="breadcrumb"><a href="https://${config.Domain}/">Trang chủ</a> &raquo; Bài viết</div>
 <div class="container">
-  <h1 style="margin-bottom:20px; font-size:22px;">Bài viết &amp; Kiến thức chiếu sáng</h1>
+  <h1 style="margin-bottom:10px; font-size:28px;">Bài viết &amp; Kiến thức chiếu sáng</h1><p style="color:#475569">${articles.length} bài viết hướng dẫn chọn đèn, lắp đặt và ứng dụng thực tế.</p><div class="category-tools"><input id="articleSearch" type="search" placeholder="Tìm bài viết theo nhu cầu, công suất, SKU..." aria-label="Tìm bài viết"></div>
   ${articles.length > 0
-    ? `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px;">${articles.map(renderArticleCard).join('')}</div>`
+    ? `<div id="articleGrid" class="card-grid" data-card-grid="24" data-search="articleSearch">${articles.map(renderArticleCard).join('')}</div><button class="load-more" data-load-more="articleGrid" type="button">Xem thêm bài viết</button>`
     : `<p style="color:#666;">Chưa có bài viết nào được đăng.</p>`}
 </div>
 ${renderFooter(config)}
